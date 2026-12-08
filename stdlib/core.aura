@@ -1,0 +1,34 @@
+extern fn aura_alloc(size: Int) -> Int;
+extern fn aura_calloc(count: Int, size: Int) -> Int;
+extern fn aura_realloc(ptr: Int, size: Int) -> Int;
+extern fn aura_free(ptr: Int);
+extern fn aura_now_nanos() -> Int;
+extern fn aura_now_millis() -> Int;
+extern fn aura_string_from_cstr(s: Int) -> Int;
+extern fn aura_string_concat(a: Int, b: Int) -> Int;
+extern fn aura_string_from_int(v: Int) -> Int;
+extern fn aura_string_eq(a: Int, b: Int) -> Bool;
+extern fn aura_string_print(s: Int);
+extern fn aura_style_reset();
+extern fn aura_style_bold();
+extern fn aura_style_dim();
+extern fn aura_style_fg(color: Int);
+extern fn aura_style_bg(color: Int);
+extern fn aura_sleep_ms(ms: Int);
+extern fn aura_panic(msg: Int);
+
+fn println(s: String) {
+    aura_string_print(s)
+}
+
+fn print(s: String) {
+    aura_string_print(s)
+}
+
+fn sleep_ms(ms: Int) {
+    aura_sleep_ms(ms)
+}
+
+fn now_millis() -> Int {
+    aura_now_millis()
+}

@@ -1,0 +1,76 @@
+# Aura Language Demo Program
+# This file demonstrates the core syntax and features of the Aura language.
+# Comments in Aura use # for single-line and #* ... *# for block comments.
+# Block comments are nestable, as shown below:
+#* Outer block comment
+   #* Nested block comment *#
+ *#
+
+# Import the core standard library for print, sleep_ms, now_millis
+# (In the current bootstrap, core functions are built into the compiler)
+
+# Function to compute factorial recursively
+# Demonstrates: function declaration, parameters, return type, if/else, recursion
+fn factorial(n: Int) -> Int {
+    # Base case: factorial of 0 or 1 is 1
+    if n <= 1 {
+        return 1;
+    } else {
+        # Recursive case: n * factorial(n - 1)
+        return n * factorial(n - 1);
+    }
+}
+
+# Function to compute Fibonacci numbers recursively
+# Demonstrates: function declaration, multiple recursive calls
+fn fib(n: Int) -> Int {
+    # Base cases: fib(0) = 0, fib(1) = 1
+    if n <= 1 {
+        return n;
+    } else {
+        # Recursive case: fib(n-1) + fib(n-2)
+        return fib(n - 1) + fib(n - 2);
+    }
+}
+
+# Main entry point - every Aura program must have a main function
+fn main() {
+    # String concatenation and variables
+    # The + operator concatenates strings in Aura
+    # Demonstrates: let binding, type inference, string concatenation, print
+    let greeting = "Hello" + ", " + "Aura!";
+    print(greeting);
+
+    # Conditional logic with if/else
+    # Demonstrates: variable declaration, comparison operators, if/else branches
+    let x = 42;
+    if x == 42 {
+        print("The answer!");
+    } else {
+        print("Not the answer.");
+    }
+
+    # While loop with animated loading indicator
+    # Demonstrates: while loop, string repetition via concatenation, sleep_ms
+    let i = 0;
+    while i < 3 {
+        # Build loading string: "Loading", "Loading.", "Loading..", "Loading..."
+        let dots = "." + ".".repeat(i);
+        print("Loading" + dots);
+        sleep_ms(200);
+        i = i + 1;
+    }
+
+    # For loop with step counter
+    # Demonstrates: for loop with init/condition/post, range-like iteration
+    # Note: Aura's for loop follows C-style syntax: for (init; cond; post) { body }
+    let j = 1;
+    for (; j <= 10; j = j + 1) {
+        print("Step " + j.to_string());
+    }
+
+    # Function calls and mathematical operations
+    # Demonstrates: user-defined function calls, printing results
+    print("factorial(5) = " + factorial(5).to_string());
+    print("fib(10) = " + fib(10).to_string());
+}

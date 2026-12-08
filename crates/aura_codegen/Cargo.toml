@@ -1,0 +1,16 @@
+[package]
+name = "aura_codegen"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+repository = { workspace = true }
+rust-version = { workspace = true }
+
+[dependencies]
+aura_ast = { path = "../aura_ast" }
+aura_analyzer = { path = "../aura_analyzer" }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+aura_parser = { path = "../aura_parser" }

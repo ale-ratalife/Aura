@@ -1,0 +1,22 @@
+[package]
+name = "aura_cli"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+repository = { workspace = true }
+rust-version = { workspace = true }
+
+[[bin]]
+name = "aura"
+path = "src/main.rs"
+
+[dependencies]
+aura_ast = { path = "../aura_ast" }
+aura_parser = { path = "../aura_parser" }
+aura_analyzer = { path = "../aura_analyzer" }
+aura_codegen = { path = "../aura_codegen" }
+clap = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

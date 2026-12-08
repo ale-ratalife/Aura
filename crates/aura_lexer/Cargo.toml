@@ -1,0 +1,12 @@
+[package]
+name = "aura_lexer"
+version = { workspace = true }
+edition = { workspace = true }
+license = { workspace = true }
+authors = { workspace = true }
+repository = { workspace = true }
+rust-version = { workspace = true }
+
+[dependencies]
+aura_ast = { path = "../aura_ast" }
+thiserror = { workspace = true }

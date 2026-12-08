@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/aura_ast",
+    "crates/aura_lexer",
+    "crates/aura_parser",
+    "crates/aura_analyzer",
+    "crates/aura_codegen",
+    "crates/aura_cli",
+]
+
+[workspace.package]
+version = "0.1.0-alpha"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Alejandro Téllez <ale-ratalife>"]
+repository = "https://github.com/ale-ratalife/Aura"
+rust-version = "1.78"
+
+[workspace.dependencies]
+thiserror = { version = "1.0.61", features = [] }
+anyhow = "1.0.86"
+clap = { version = "2.33.3", features = ["yaml"] }
+serde = { version = "1.0.188", features = ["derive"] }
+serde_json = "1.0.107"
+textwrap = "0.15.2"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
+debug = true
